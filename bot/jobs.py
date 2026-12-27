@@ -31,8 +31,8 @@ BACKUP_FIRST = BACKUP_INTERVAL  # main._post_init already takes one at startup
 
 def should_kick(member: Any, has_binding: bool, now: int) -> bool:
     """Only pending members past their deadline who still have no binding.
-    Verified members are never kicked; revoked members are restricted, not kicked
-, and the repo keeps their deadline NULL anyway."""
+    Verified members are never kicked; revoked members are restricted, not kicked,
+    and the repo keeps their deadline NULL anyway."""
     if member is None or has_binding:
         return False
     return (member["status"] == "pending" and member["deadline_at"] is not None
